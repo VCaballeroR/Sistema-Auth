@@ -276,7 +276,7 @@ http://localhost/sistema_auth
 o directamente:
 
 ```txt
-http://localhost/sistema_auth/Include/login.php
+http://localhost/sistema_auth/Include/registro.php
 ```
 
 Desde ahí ya se puede registrar un usuario y probar todas las funcionalidades del sistema.
