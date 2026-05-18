@@ -1,0 +1,308 @@
+/* ============================================
+   assets/style.css  —  Estilos globales
+   Fondo: #040217  |  Cosmos / neón suave
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@300;400;500;600&display=swap');
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  --bg:        #040217;
+  --bg2:       #07042a;
+  --surface:   #0a0720;
+  --border:    #1c1852;
+  --border-hi: #4a40b8;
+  --accent:    #7c6af7;
+  --accent2:   #38d9a9;
+  --danger:    #f06292;
+  --text:      #e8e4ff;
+  --muted:     #5a5688;
+  --radius:    8px;
+  --transition: 180ms ease;
+  --req-ok:   #38d9a9;
+  --req-err:  #f06292;
+  --req-idle: #5a5688;
+}
+
+/* ── Reset ──────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -5%, #1c1060 0%, transparent 68%),
+    radial-gradient(circle at 80% 90%, #38d9a908 0%, transparent 45%);
+  color: var(--text);
+  font-family: 'Figtree', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+/* ── Tarjeta ────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 480px;
+  padding: 2.8rem 2.6rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff05, 0 28px 70px #00000070, 0 0 90px #7c6af712;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, #7c6af714 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Encabezado ─────────────────────────────── */
+.card-header { margin-bottom: 2rem; text-align: center; }
+
+.card-header .logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.card-header .logo::before, .card-header .logo::after {
+  content: ''; width: 26px; height: 1px;
+  background: var(--accent); opacity: 0.45;
+}
+.card-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.card-header p { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+
+/* ── Grupos de formulario ────────────────────── */
+.form-group { margin-bottom: 1.25rem; }
+
+label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.42rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.72rem 1rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+input:focus {
+  border-color: var(--border-hi);
+  box-shadow: 0 0 0 3px #7c6af71e;
+}
+input::placeholder { color: var(--muted); opacity: 0.6; }
+input:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ─────────────────────────────────────────────
+   VALIDACIÓN VISUAL — CSS PURO, CERO JavaScript
+   Lógica:
+   • :placeholder-shown          → campo vacío  → requisitos en idle (gris)
+   • :not(:placeholder-shown):valid   → bien escrito → requisitos en verde
+   • :not(:placeholder-shown):invalid → mal escrito  → requisitos en rojo
+   ──────────────────────────────────────────── */
+
+/* Borde verde si válido y no vacío */
+input:not(:placeholder-shown):valid {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px #38d9a91a;
+}
+/* Borde rojo si inválido y no vacío */
+input:not(:placeholder-shown):invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px #f062921a;
+}
+
+/* ── Lista de requisitos ─────────────────────── */
+.req-list {
+  list-style: none;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.req-list li {
+  font-size: 0.77rem;
+  color: var(--req-idle);
+  padding-left: 1.1rem;
+  position: relative;
+  transition: color var(--transition);
+}
+.req-list li::before {
+  content: '○';
+  position: absolute; left: 0;
+  font-size: 0.58rem; top: 0.15rem;
+}
+
+/* Campo vacío → idle */
+input:placeholder-shown ~ .req-list li             { color: var(--req-idle); }
+input:placeholder-shown ~ .req-list li::before     { content: '○'; }
+
+/* Campo válido → verde */
+input:not(:placeholder-shown):valid ~ .req-list li          { color: var(--req-ok); }
+input:not(:placeholder-shown):valid ~ .req-list li::before   { content: '●'; color: var(--req-ok); }
+
+/* Campo inválido → rojo */
+input:not(:placeholder-shown):invalid ~ .req-list li         { color: var(--req-err); }
+input:not(:placeholder-shown):invalid ~ .req-list li::before { content: '●'; color: var(--req-err); }
+
+/* ── Botones ────────────────────────────────── */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 0.78rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity var(--transition), transform var(--transition), box-shadow var(--transition);
+  margin-top: 0.5rem;
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #5048c8);
+  color: #fff;
+  box-shadow: 0 4px 22px #7c6af732;
+}
+.btn-primary:hover { opacity: 0.9; box-shadow: 0 6px 30px #7c6af750; }
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+/* ── Alertas ────────────────────────────────── */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  margin-bottom: 1.3rem;
+  border-left: 3px solid;
+  line-height: 1.5;
+}
+.alert-error   { background: #f0629214; border-color: var(--danger);  color: #f4a0b8; }
+.alert-success { background: #38d9a914; border-color: var(--accent2); color: #7eecd4; }
+.alert-info    { background: #7c6af712; border-color: var(--accent);  color: #b0a8f8; }
+
+/* ── Separador ─────────────────────────────── */
+.divider {
+  display: flex; align-items: center; gap: 0.8rem;
+  color: var(--muted); font-size: 0.76rem; margin: 1.5rem 0;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── Perfil wide ────────────────────────────── */
+.card-wide { max-width: 680px; }
+
+/* ── Nav del perfil ─────────────────────────── */
+.profile-nav {
+  display: flex; gap: 0.5rem;
+  margin-bottom: 2rem; flex-wrap: wrap;
+}
+.profile-nav a {
+  font-size: 0.76rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius); border: 1px solid transparent;
+  transition: all var(--transition);
+}
+.profile-nav a:hover,
+.profile-nav a.active { border-color: var(--accent); color: var(--accent); background: #7c6af710; }
+.profile-nav a.nav-logout { margin-left: auto; color: var(--danger); }
+.profile-nav a.nav-logout:hover { border-color: var(--danger); background: #f0629212; }
+
+/* ── User badge ─────────────────────────────── */
+.user-badge {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+.avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 1.2rem;
+  color: #fff; font-weight: 800; flex-shrink: 0;
+  box-shadow: 0 0 18px #7c6af740;
+}
+.user-badge-info .name  { font-weight: 600; font-size: 1rem; }
+.user-badge-info .email { font-size: 0.82rem; color: var(--muted); }
+
+/* ── Grid 2 cols ────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+@media (max-width: 540px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .card, .card-wide { padding: 1.8rem 1.2rem; }
+}
+
+/* ── Misc ───────────────────────────────────── */
+.text-center { text-align: center; }
+.mt-1 { margin-top: 0.6rem; }
+.mt-2 { margin-top: 1.2rem; }
+.link { color: var(--accent); text-decoration: none; font-size: 0.88rem; }
+.link:hover { text-decoration: underline; }
+small.hint { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 0.28rem; }
